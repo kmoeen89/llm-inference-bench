@@ -1,0 +1,26 @@
+[project]
+name = "llm-inference-bench"
+version = "0.1.0"
+description = "Benchmark self-hosted (vLLM) vs hosted LLM endpoints: TTFT, latency, throughput and cost per 1K tokens."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Moin" }]
+requires-python = ">=3.11"
+dependencies = ["openai>=1.40", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+llm-bench = "llm_bench.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_bench"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

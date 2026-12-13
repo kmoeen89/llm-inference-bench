@@ -1,0 +1,24 @@
+# Self-hosted vLLM with an OpenAI-compatible API on http://localhost:8000/v1
+# Requires an NVIDIA GPU and the NVIDIA Container Toolkit.
+#   docker compose -f docker-compose.vllm.yml up
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    ipc: host
+    command: >
+      --model ${MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      --max-model-len 8192
+      --gpu-memory-utilization 0.90
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

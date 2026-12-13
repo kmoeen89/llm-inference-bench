@@ -1,0 +1,27 @@
+# Benchmark configuration. Prices are placeholders: set them to what YOU pay.
+prompts_file: ../prompts/prompts.jsonl
+concurrency: [1, 4, 16]
+requests_per_level: 32
+max_tokens: 256
+timeout_s: 120
+
+targets:
+  # Self-hosted vLLM (see docker-compose.vllm.yml).
+  - name: vllm-local
+    base_url: http://localhost:8000/v1
+    model: Qwen/Qwen2.5-7B-Instruct
+    gpu_hourly_usd: 0.0        # <-- your GPU's hourly cost (cloud rate or amortised hardware + power)
+
+  # Any hosted OpenAI-compatible API. Key is read from the named environment variable.
+  - name: hosted-api
+    base_url: https://api.example.com/v1    # <-- your provider's base URL
+    model: your-model-name                  # <-- your provider's model id
+    api_key_env: HOSTED_API_KEY
+    price_per_1m_input_usd: 0.0             # <-- list price per 1M input tokens
+    price_per_1m_output_usd: 0.0            # <-- list price per 1M output tokens
+
+  # Local mock with known timings, for testing the harness (llm-bench mock-server).
+  - name: mock
+    base_url: http://127.0.0.1:8901/v1
+    model: mock
+    gpu_hourly_usd: 1.0

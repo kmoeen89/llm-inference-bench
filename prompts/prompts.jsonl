@@ -1,0 +1,8 @@
+{"id": "short-qa", "prompt": "In two sentences, explain what retrieval-augmented generation is."}
+{"id": "hr-policy", "prompt": "An employee has 18 days of annual leave and asks for 5 days starting next Monday. The policy requires 14 days notice. Write a short, polite reply explaining the notice rule."}
+{"id": "clinical-summary", "prompt": "Summarise this synthetic discharge note for a patient handout in plain language: 61-year-old male admitted for 3 days with community-acquired pneumonia of the right lower lobe, treated with IV ceftriaxone and oral azithromycin, discharged on oral amoxicillin-clavulanate to complete 7 days, clinic review in 10 days, repeat chest X-ray in 6 weeks."}
+{"id": "arabic", "prompt": "اكتب رسالة قصيرة لموظف توضح أن طلب إجازته يحتاج إلى موافقة الموارد البشرية."}
+{"id": "extraction", "prompt": "Extract the test name, value, unit and flag as JSON from: Hemoglobin 10.2 g/dL (ref 12.0-15.5) LOW; MCV 72 fL (ref 80-100) LOW; Platelets 310 x10^9/L (ref 150-400) normal."}
+{"id": "long-reasoning", "prompt": "A hospital wants to deploy an LLM assistant but patient data must stay in-country. Compare self-hosting an open-weight model on GPUs with using a hosted API, covering data residency, cost at low and high usage, latency, model quality and operational burden. Use short headed sections."}
+{"id": "code", "prompt": "Write a Python function that computes the 95th percentile of a list of floats using linear interpolation, with a docstring."}
+{"id": "classification", "prompt": "Classify this HR message as policy_question, leave_balance, leave_request or other, and reply with one word: 'How many sick days do I have left this year?'"}
